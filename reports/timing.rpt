@@ -1,0 +1,612 @@
+TimeQuest Timing Analyzer report for lab1
+Thu Dec 03 18:34:58 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow Model Fmax Summary
+  7. Slow Model Setup Summary
+  8. Slow Model Hold Summary
+  9. Slow Model Recovery Summary
+ 10. Slow Model Removal Summary
+ 11. Slow Model Minimum Pulse Width Summary
+ 12. Slow Model Setup: 'virt_clk'
+ 13. Slow Model Hold: 'virt_clk'
+ 14. Propagation Delay
+ 15. Minimum Propagation Delay
+ 16. Fast Model Setup Summary
+ 17. Fast Model Hold Summary
+ 18. Fast Model Recovery Summary
+ 19. Fast Model Removal Summary
+ 20. Fast Model Minimum Pulse Width Summary
+ 21. Fast Model Setup: 'virt_clk'
+ 22. Fast Model Hold: 'virt_clk'
+ 23. Propagation Delay
+ 24. Minimum Propagation Delay
+ 25. Multicorner Timing Analysis Summary
+ 26. Progagation Delay
+ 27. Minimum Progagation Delay
+ 28. Setup Transfers
+ 29. Hold Transfers
+ 30. Report TCCS
+ 31. Report RSKM
+ 32. Unconstrained Paths
+ 33. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; lab1                                                              ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C20F484C7                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 12     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------+
+; SDC File List                                     ;
++---------------+--------+--------------------------+
+; SDC File Path ; Status ; Read at                  ;
++---------------+--------+--------------------------+
+; lab1.sdc      ; OK     ; Thu Dec 03 18:34:58 2026 ;
++---------------+--------+--------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                             ;
++------------+---------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type    ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+---------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; virt_clk   ; Virtual ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { }     ;
++------------+---------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++-------------------------------------------------------------------------------------------+
+; Slow Model Fmax Summary                                                                   ;
++-----------+-----------------+------------+------------------------------------------------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note                                           ;
++-----------+-----------------+------------+------------------------------------------------+
+; 96.62 MHz ; 50.01 MHz       ; virt_clk   ; limit due to minimum period restriction (tmin) ;
++-----------+-----------------+------------+------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++----------------------------------+
+; Slow Model Setup Summary         ;
++----------+-------+---------------+
+; Clock    ; Slack ; End Point TNS ;
++----------+-------+---------------+
+; virt_clk ; 9.650 ; 0.000         ;
++----------+-------+---------------+
+
+
++----------------------------------+
+; Slow Model Hold Summary          ;
++----------+-------+---------------+
+; Clock    ; Slack ; End Point TNS ;
++----------+-------+---------------+
+; virt_clk ; 7.129 ; 0.000         ;
++----------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
+------------------------------------------
+; Slow Model Minimum Pulse Width Summary ;
+------------------------------------------
+No paths to report.
+
+
++----------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'virt_clk'                                                                       ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node ; To Node ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; 9.650  ; D[6]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 10.350     ;
+; 9.902  ; D[5]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 10.098     ;
+; 10.256 ; D[0]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 9.744      ;
+; 10.432 ; D[6]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 9.568      ;
+; 10.546 ; D[6]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 9.454      ;
+; 10.548 ; D[7]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 9.452      ;
+; 10.629 ; D[5]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 9.371      ;
+; 10.798 ; D[5]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 9.202      ;
+; 10.879 ; D[7]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 9.121      ;
+; 10.968 ; D[7]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 9.032      ;
+; 11.034 ; D[0]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 8.966      ;
+; 11.152 ; D[0]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 8.848      ;
+; 11.421 ; D[3]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 8.579      ;
+; 11.558 ; D[1]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 8.442      ;
+; 11.649 ; D[2]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 8.351      ;
+; 11.806 ; D[4]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 8.194      ;
+; 11.881 ; D[4]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 8.119      ;
+; 12.295 ; D[2]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 7.705      ;
+; 12.360 ; D[1]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 7.640      ;
+; 12.386 ; D[1]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 7.614      ;
+; 12.391 ; D[2]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 7.609      ;
+; 12.597 ; D[3]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 7.403      ;
+; 12.686 ; D[3]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 7.314      ;
+; 12.871 ; D[4]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 7.129      ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'virt_clk'                                                                        ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node ; To Node ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; 7.129  ; D[4]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 7.129      ;
+; 7.314  ; D[3]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 7.314      ;
+; 7.403  ; D[3]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 7.403      ;
+; 7.609  ; D[2]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 7.609      ;
+; 7.614  ; D[1]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 7.614      ;
+; 7.640  ; D[1]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 7.640      ;
+; 7.705  ; D[2]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 7.705      ;
+; 8.119  ; D[4]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 8.119      ;
+; 8.194  ; D[4]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 8.194      ;
+; 8.351  ; D[2]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 8.351      ;
+; 8.442  ; D[1]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 8.442      ;
+; 8.579  ; D[3]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 8.579      ;
+; 8.848  ; D[0]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 8.848      ;
+; 8.966  ; D[0]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 8.966      ;
+; 9.032  ; D[7]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 9.032      ;
+; 9.121  ; D[7]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 9.121      ;
+; 9.202  ; D[5]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 9.202      ;
+; 9.371  ; D[5]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 9.371      ;
+; 9.452  ; D[7]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 9.452      ;
+; 9.454  ; D[6]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 9.454      ;
+; 9.568  ; D[6]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 9.568      ;
+; 9.744  ; D[0]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 9.744      ;
+; 10.098 ; D[5]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 10.098     ;
+; 10.350 ; D[6]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 10.350     ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------+
+; Propagation Delay                                          ;
++------------+-------------+-------+--------+--------+-------+
+; Input Port ; Output Port ; RR    ; RF     ; FR     ; FF    ;
++------------+-------------+-------+--------+--------+-------+
+; D[0]       ; Y[0]        ; 8.966 ; 8.966  ; 8.966  ; 8.966 ;
+; D[0]       ; Y[1]        ;       ; 8.848  ; 8.848  ;       ;
+; D[0]       ; Y[2]        ;       ; 9.744  ; 9.744  ;       ;
+; D[1]       ; Y[0]        ;       ; 7.640  ; 7.640  ;       ;
+; D[1]       ; Y[1]        ; 7.614 ; 7.614  ; 7.614  ; 7.614 ;
+; D[1]       ; Y[2]        ;       ; 8.442  ; 8.442  ;       ;
+; D[2]       ; Y[0]        ;       ; 7.705  ; 7.705  ;       ;
+; D[2]       ; Y[1]        ;       ; 7.609  ; 7.609  ;       ;
+; D[2]       ; Y[2]        ; 8.351 ; 8.351  ; 8.351  ; 8.351 ;
+; D[3]       ; Y[0]        ;       ; 7.403  ; 7.403  ;       ;
+; D[3]       ; Y[1]        ;       ; 7.314  ; 7.314  ;       ;
+; D[3]       ; Y[2]        ; 8.579 ; 8.579  ; 8.579  ; 8.579 ;
+; D[4]       ; Y[0]        ; 8.119 ; 8.119  ; 8.119  ; 8.119 ;
+; D[4]       ; Y[1]        ;       ; 7.129  ; 7.129  ;       ;
+; D[4]       ; Y[2]        ;       ; 8.194  ; 8.194  ;       ;
+; D[5]       ; Y[0]        ; 9.371 ; 9.371  ; 9.371  ; 9.371 ;
+; D[5]       ; Y[1]        ;       ; 9.202  ; 9.202  ;       ;
+; D[5]       ; Y[2]        ;       ; 10.098 ; 10.098 ;       ;
+; D[6]       ; Y[0]        ; 9.568 ; 9.568  ; 9.568  ; 9.568 ;
+; D[6]       ; Y[1]        ;       ; 9.454  ; 9.454  ;       ;
+; D[6]       ; Y[2]        ;       ; 10.350 ; 10.350 ;       ;
+; D[7]       ; Y[0]        ;       ; 9.121  ; 9.121  ;       ;
+; D[7]       ; Y[1]        ; 9.032 ; 9.032  ; 9.032  ; 9.032 ;
+; D[7]       ; Y[2]        ;       ; 9.452  ; 9.452  ;       ;
++------------+-------------+-------+--------+--------+-------+
+
+
++------------------------------------------------------------+
+; Minimum Propagation Delay                                  ;
++------------+-------------+-------+--------+--------+-------+
+; Input Port ; Output Port ; RR    ; RF     ; FR     ; FF    ;
++------------+-------------+-------+--------+--------+-------+
+; D[0]       ; Y[0]        ; 8.966 ; 8.966  ; 8.966  ; 8.966 ;
+; D[0]       ; Y[1]        ;       ; 8.848  ; 8.848  ;       ;
+; D[0]       ; Y[2]        ;       ; 9.744  ; 9.744  ;       ;
+; D[1]       ; Y[0]        ;       ; 7.640  ; 7.640  ;       ;
+; D[1]       ; Y[1]        ; 7.614 ; 7.614  ; 7.614  ; 7.614 ;
+; D[1]       ; Y[2]        ;       ; 8.442  ; 8.442  ;       ;
+; D[2]       ; Y[0]        ;       ; 7.705  ; 7.705  ;       ;
+; D[2]       ; Y[1]        ;       ; 7.609  ; 7.609  ;       ;
+; D[2]       ; Y[2]        ; 8.351 ; 8.351  ; 8.351  ; 8.351 ;
+; D[3]       ; Y[0]        ;       ; 7.403  ; 7.403  ;       ;
+; D[3]       ; Y[1]        ;       ; 7.314  ; 7.314  ;       ;
+; D[3]       ; Y[2]        ; 8.579 ; 8.579  ; 8.579  ; 8.579 ;
+; D[4]       ; Y[0]        ; 8.119 ; 8.119  ; 8.119  ; 8.119 ;
+; D[4]       ; Y[1]        ;       ; 7.129  ; 7.129  ;       ;
+; D[4]       ; Y[2]        ;       ; 8.194  ; 8.194  ;       ;
+; D[5]       ; Y[0]        ; 9.371 ; 9.371  ; 9.371  ; 9.371 ;
+; D[5]       ; Y[1]        ;       ; 9.202  ; 9.202  ;       ;
+; D[5]       ; Y[2]        ;       ; 10.098 ; 10.098 ;       ;
+; D[6]       ; Y[0]        ; 9.568 ; 9.568  ; 9.568  ; 9.568 ;
+; D[6]       ; Y[1]        ;       ; 9.454  ; 9.454  ;       ;
+; D[6]       ; Y[2]        ;       ; 10.350 ; 10.350 ;       ;
+; D[7]       ; Y[0]        ;       ; 9.121  ; 9.121  ;       ;
+; D[7]       ; Y[1]        ; 9.032 ; 9.032  ; 9.032  ; 9.032 ;
+; D[7]       ; Y[2]        ;       ; 9.452  ; 9.452  ;       ;
++------------+-------------+-------+--------+--------+-------+
+
+
++-----------------------------------+
+; Fast Model Setup Summary          ;
++----------+--------+---------------+
+; Clock    ; Slack  ; End Point TNS ;
++----------+--------+---------------+
+; virt_clk ; 15.398 ; 0.000         ;
++----------+--------+---------------+
+
+
++----------------------------------+
+; Fast Model Hold Summary          ;
++----------+-------+---------------+
+; Clock    ; Slack ; End Point TNS ;
++----------+-------+---------------+
+; virt_clk ; 3.301 ; 0.000         ;
++----------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
+------------------------------------------
+; Fast Model Minimum Pulse Width Summary ;
+------------------------------------------
+No paths to report.
+
+
++----------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'virt_clk'                                                                       ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node ; To Node ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; 15.398 ; D[6]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.602      ;
+; 15.547 ; D[5]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.453      ;
+; 15.620 ; D[6]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.380      ;
+; 15.665 ; D[6]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.335      ;
+; 15.719 ; D[0]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.281      ;
+; 15.775 ; D[5]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.225      ;
+; 15.776 ; D[7]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.224      ;
+; 15.814 ; D[5]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.186      ;
+; 15.836 ; D[7]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.164      ;
+; 15.871 ; D[7]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.129      ;
+; 15.936 ; D[0]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.064      ;
+; 15.986 ; D[0]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 4.014      ;
+; 16.268 ; D[3]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.732      ;
+; 16.277 ; D[1]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.723      ;
+; 16.344 ; D[2]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.656      ;
+; 16.366 ; D[4]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.634      ;
+; 16.404 ; D[4]      ; Y[2]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.596      ;
+; 16.483 ; D[2]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.517      ;
+; 16.500 ; D[1]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.500      ;
+; 16.527 ; D[2]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.473      ;
+; 16.538 ; D[1]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.462      ;
+; 16.624 ; D[3]      ; Y[0]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.376      ;
+; 16.659 ; D[3]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.341      ;
+; 16.699 ; D[4]      ; Y[1]    ; virt_clk     ; virt_clk    ; 20.000       ; 0.000      ; 3.301      ;
++--------+-----------+---------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'virt_clk'                                                                       ;
++-------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node ; To Node ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------+---------+--------------+-------------+--------------+------------+------------+
+; 3.301 ; D[4]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.301      ;
+; 3.341 ; D[3]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.341      ;
+; 3.376 ; D[3]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.376      ;
+; 3.462 ; D[1]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.462      ;
+; 3.473 ; D[2]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.473      ;
+; 3.500 ; D[1]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.500      ;
+; 3.517 ; D[2]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.517      ;
+; 3.596 ; D[4]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.596      ;
+; 3.634 ; D[4]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.634      ;
+; 3.656 ; D[2]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.656      ;
+; 3.723 ; D[1]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.723      ;
+; 3.732 ; D[3]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 3.732      ;
+; 4.014 ; D[0]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.014      ;
+; 4.064 ; D[0]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.064      ;
+; 4.129 ; D[7]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.129      ;
+; 4.164 ; D[7]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.164      ;
+; 4.186 ; D[5]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.186      ;
+; 4.224 ; D[7]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.224      ;
+; 4.225 ; D[5]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.225      ;
+; 4.281 ; D[0]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.281      ;
+; 4.335 ; D[6]      ; Y[1]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.335      ;
+; 4.380 ; D[6]      ; Y[0]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.380      ;
+; 4.453 ; D[5]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.453      ;
+; 4.602 ; D[6]      ; Y[2]    ; virt_clk     ; virt_clk    ; 0.000        ; 0.000      ; 4.602      ;
++-------+-----------+---------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------+
+; Propagation Delay                                        ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; D[0]       ; Y[0]        ; 4.064 ; 4.064 ; 4.064 ; 4.064 ;
+; D[0]       ; Y[1]        ;       ; 4.014 ; 4.014 ;       ;
+; D[0]       ; Y[2]        ;       ; 4.281 ; 4.281 ;       ;
+; D[1]       ; Y[0]        ;       ; 3.500 ; 3.500 ;       ;
+; D[1]       ; Y[1]        ; 3.462 ; 3.462 ; 3.462 ; 3.462 ;
+; D[1]       ; Y[2]        ;       ; 3.723 ; 3.723 ;       ;
+; D[2]       ; Y[0]        ;       ; 3.517 ; 3.517 ;       ;
+; D[2]       ; Y[1]        ;       ; 3.473 ; 3.473 ;       ;
+; D[2]       ; Y[2]        ; 3.656 ; 3.656 ; 3.656 ; 3.656 ;
+; D[3]       ; Y[0]        ;       ; 3.376 ; 3.376 ;       ;
+; D[3]       ; Y[1]        ;       ; 3.341 ; 3.341 ;       ;
+; D[3]       ; Y[2]        ; 3.732 ; 3.732 ; 3.732 ; 3.732 ;
+; D[4]       ; Y[0]        ; 3.634 ; 3.634 ; 3.634 ; 3.634 ;
+; D[4]       ; Y[1]        ;       ; 3.301 ; 3.301 ;       ;
+; D[4]       ; Y[2]        ;       ; 3.596 ; 3.596 ;       ;
+; D[5]       ; Y[0]        ; 4.225 ; 4.225 ; 4.225 ; 4.225 ;
+; D[5]       ; Y[1]        ;       ; 4.186 ; 4.186 ;       ;
+; D[5]       ; Y[2]        ;       ; 4.453 ; 4.453 ;       ;
+; D[6]       ; Y[0]        ; 4.380 ; 4.380 ; 4.380 ; 4.380 ;
+; D[6]       ; Y[1]        ;       ; 4.335 ; 4.335 ;       ;
+; D[6]       ; Y[2]        ;       ; 4.602 ; 4.602 ;       ;
+; D[7]       ; Y[0]        ;       ; 4.164 ; 4.164 ;       ;
+; D[7]       ; Y[1]        ; 4.129 ; 4.129 ; 4.129 ; 4.129 ;
+; D[7]       ; Y[2]        ;       ; 4.224 ; 4.224 ;       ;
++------------+-------------+-------+-------+-------+-------+
+
+
++----------------------------------------------------------+
+; Minimum Propagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; D[0]       ; Y[0]        ; 4.064 ; 4.064 ; 4.064 ; 4.064 ;
+; D[0]       ; Y[1]        ;       ; 4.014 ; 4.014 ;       ;
+; D[0]       ; Y[2]        ;       ; 4.281 ; 4.281 ;       ;
+; D[1]       ; Y[0]        ;       ; 3.500 ; 3.500 ;       ;
+; D[1]       ; Y[1]        ; 3.462 ; 3.462 ; 3.462 ; 3.462 ;
+; D[1]       ; Y[2]        ;       ; 3.723 ; 3.723 ;       ;
+; D[2]       ; Y[0]        ;       ; 3.517 ; 3.517 ;       ;
+; D[2]       ; Y[1]        ;       ; 3.473 ; 3.473 ;       ;
+; D[2]       ; Y[2]        ; 3.656 ; 3.656 ; 3.656 ; 3.656 ;
+; D[3]       ; Y[0]        ;       ; 3.376 ; 3.376 ;       ;
+; D[3]       ; Y[1]        ;       ; 3.341 ; 3.341 ;       ;
+; D[3]       ; Y[2]        ; 3.732 ; 3.732 ; 3.732 ; 3.732 ;
+; D[4]       ; Y[0]        ; 3.634 ; 3.634 ; 3.634 ; 3.634 ;
+; D[4]       ; Y[1]        ;       ; 3.301 ; 3.301 ;       ;
+; D[4]       ; Y[2]        ;       ; 3.596 ; 3.596 ;       ;
+; D[5]       ; Y[0]        ; 4.225 ; 4.225 ; 4.225 ; 4.225 ;
+; D[5]       ; Y[1]        ;       ; 4.186 ; 4.186 ;       ;
+; D[5]       ; Y[2]        ;       ; 4.453 ; 4.453 ;       ;
+; D[6]       ; Y[0]        ; 4.380 ; 4.380 ; 4.380 ; 4.380 ;
+; D[6]       ; Y[1]        ;       ; 4.335 ; 4.335 ;       ;
+; D[6]       ; Y[2]        ;       ; 4.602 ; 4.602 ;       ;
+; D[7]       ; Y[0]        ;       ; 4.164 ; 4.164 ;       ;
+; D[7]       ; Y[1]        ; 4.129 ; 4.129 ; 4.129 ; 4.129 ;
+; D[7]       ; Y[2]        ;       ; 4.224 ; 4.224 ;       ;
++------------+-------------+-------+-------+-------+-------+
+
+
++-----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                         ;
++------------------+-------+-------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 9.650 ; 3.301 ; N/A      ; N/A     ; N/A                 ;
+;  virt_clk        ; 9.650 ; 3.301 ; N/A      ; N/A     ; N/A                 ;
+; Design-wide TNS  ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  virt_clk        ; 0.000 ; 0.000 ; N/A      ; N/A     ; N/A                 ;
++------------------+-------+-------+----------+---------+---------------------+
+
+
++------------------------------------------------------------+
+; Progagation Delay                                          ;
++------------+-------------+-------+--------+--------+-------+
+; Input Port ; Output Port ; RR    ; RF     ; FR     ; FF    ;
++------------+-------------+-------+--------+--------+-------+
+; D[0]       ; Y[0]        ; 8.966 ; 8.966  ; 8.966  ; 8.966 ;
+; D[0]       ; Y[1]        ;       ; 8.848  ; 8.848  ;       ;
+; D[0]       ; Y[2]        ;       ; 9.744  ; 9.744  ;       ;
+; D[1]       ; Y[0]        ;       ; 7.640  ; 7.640  ;       ;
+; D[1]       ; Y[1]        ; 7.614 ; 7.614  ; 7.614  ; 7.614 ;
+; D[1]       ; Y[2]        ;       ; 8.442  ; 8.442  ;       ;
+; D[2]       ; Y[0]        ;       ; 7.705  ; 7.705  ;       ;
+; D[2]       ; Y[1]        ;       ; 7.609  ; 7.609  ;       ;
+; D[2]       ; Y[2]        ; 8.351 ; 8.351  ; 8.351  ; 8.351 ;
+; D[3]       ; Y[0]        ;       ; 7.403  ; 7.403  ;       ;
+; D[3]       ; Y[1]        ;       ; 7.314  ; 7.314  ;       ;
+; D[3]       ; Y[2]        ; 8.579 ; 8.579  ; 8.579  ; 8.579 ;
+; D[4]       ; Y[0]        ; 8.119 ; 8.119  ; 8.119  ; 8.119 ;
+; D[4]       ; Y[1]        ;       ; 7.129  ; 7.129  ;       ;
+; D[4]       ; Y[2]        ;       ; 8.194  ; 8.194  ;       ;
+; D[5]       ; Y[0]        ; 9.371 ; 9.371  ; 9.371  ; 9.371 ;
+; D[5]       ; Y[1]        ;       ; 9.202  ; 9.202  ;       ;
+; D[5]       ; Y[2]        ;       ; 10.098 ; 10.098 ;       ;
+; D[6]       ; Y[0]        ; 9.568 ; 9.568  ; 9.568  ; 9.568 ;
+; D[6]       ; Y[1]        ;       ; 9.454  ; 9.454  ;       ;
+; D[6]       ; Y[2]        ;       ; 10.350 ; 10.350 ;       ;
+; D[7]       ; Y[0]        ;       ; 9.121  ; 9.121  ;       ;
+; D[7]       ; Y[1]        ; 9.032 ; 9.032  ; 9.032  ; 9.032 ;
+; D[7]       ; Y[2]        ;       ; 9.452  ; 9.452  ;       ;
++------------+-------------+-------+--------+--------+-------+
+
+
++----------------------------------------------------------+
+; Minimum Progagation Delay                                ;
++------------+-------------+-------+-------+-------+-------+
+; Input Port ; Output Port ; RR    ; RF    ; FR    ; FF    ;
++------------+-------------+-------+-------+-------+-------+
+; D[0]       ; Y[0]        ; 4.064 ; 4.064 ; 4.064 ; 4.064 ;
+; D[0]       ; Y[1]        ;       ; 4.014 ; 4.014 ;       ;
+; D[0]       ; Y[2]        ;       ; 4.281 ; 4.281 ;       ;
+; D[1]       ; Y[0]        ;       ; 3.500 ; 3.500 ;       ;
+; D[1]       ; Y[1]        ; 3.462 ; 3.462 ; 3.462 ; 3.462 ;
+; D[1]       ; Y[2]        ;       ; 3.723 ; 3.723 ;       ;
+; D[2]       ; Y[0]        ;       ; 3.517 ; 3.517 ;       ;
+; D[2]       ; Y[1]        ;       ; 3.473 ; 3.473 ;       ;
+; D[2]       ; Y[2]        ; 3.656 ; 3.656 ; 3.656 ; 3.656 ;
+; D[3]       ; Y[0]        ;       ; 3.376 ; 3.376 ;       ;
+; D[3]       ; Y[1]        ;       ; 3.341 ; 3.341 ;       ;
+; D[3]       ; Y[2]        ; 3.732 ; 3.732 ; 3.732 ; 3.732 ;
+; D[4]       ; Y[0]        ; 3.634 ; 3.634 ; 3.634 ; 3.634 ;
+; D[4]       ; Y[1]        ;       ; 3.301 ; 3.301 ;       ;
+; D[4]       ; Y[2]        ;       ; 3.596 ; 3.596 ;       ;
+; D[5]       ; Y[0]        ; 4.225 ; 4.225 ; 4.225 ; 4.225 ;
+; D[5]       ; Y[1]        ;       ; 4.186 ; 4.186 ;       ;
+; D[5]       ; Y[2]        ;       ; 4.453 ; 4.453 ;       ;
+; D[6]       ; Y[0]        ; 4.380 ; 4.380 ; 4.380 ; 4.380 ;
+; D[6]       ; Y[1]        ;       ; 4.335 ; 4.335 ;       ;
+; D[6]       ; Y[2]        ;       ; 4.602 ; 4.602 ;       ;
+; D[7]       ; Y[0]        ;       ; 4.164 ; 4.164 ;       ;
+; D[7]       ; Y[1]        ; 4.129 ; 4.129 ; 4.129 ; 4.129 ;
+; D[7]       ; Y[2]        ;       ; 4.224 ; 4.224 ;       ;
++------------+-------------+-------+-------+-------+-------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; virt_clk   ; virt_clk ; 24       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; virt_clk   ; virt_clk ; 24       ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 0     ; 0    ;
+; Unconstrained Input Port Paths  ; 0     ; 0    ;
+; Unconstrained Output Ports      ; 0     ; 0    ;
+; Unconstrained Output Port Paths ; 0     ; 0    ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Thu Dec 03 18:34:57 2026
+Info: Command: quartus_sta lab1 -c lab1
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (332104): Reading SDC File: 'lab1.sdc'
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Info (332146): Worst-case setup slack is 9.650
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     9.650         0.000 virt_clk 
+Info (332146): Worst-case hold slack is 7.129
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     7.129         0.000 virt_clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332140): No Minimum Pulse Width paths to report
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Info (332146): Worst-case setup slack is 15.398
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    15.398         0.000 virt_clk 
+Info (332146): Worst-case hold slack is 3.301
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     3.301         0.000 virt_clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332140): No Minimum Pulse Width paths to report
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 4542 megabytes
+    Info: Processing ended: Thu Dec 03 18:34:58 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

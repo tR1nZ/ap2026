@@ -21,10 +21,25 @@ def input_code(text):
     return code
 
 
+def print_table():
+    print("Step  D   Q   Y    LED")
+    for step in range(len(SEQUENCE)):
+        state = 1 << step
+        data = 1 << ((step + 1) % len(SEQUENCE))
+        output, led = decode(data)
+        print(f"{step + 1:>4}  {data:02X}  {state:02X}  {output}  {led}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("D", type=input_code, help="hexadecimal switch state")
+    parser.add_argument("D", nargs="?", type=input_code, help="hexadecimal switch state")
+    parser.add_argument("--table", action="store_true", help="print one full cycle")
     args = parser.parse_args()
+    if args.table:
+        print_table()
+        return
+    if args.D is None:
+        parser.error("specify D or use --table")
     output, led = decode(args.D)
     print(f"D={args.D:02X} Y={output} {led}")
 

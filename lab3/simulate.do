@@ -7,6 +7,6 @@ file_copy
 com
 vlog -sv board.v tb_system.sv
 elab_debug
-run 14 ms
+run 400 us
 if {[examine /tb_system/passed] ne "1"} {quit -code 2}
 quit -code 0

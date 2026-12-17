@@ -7,7 +7,7 @@ enum {
     FAST = 1u << 6, MIRROR = 1u << 7
 };
 
-struct phase { unsigned short milliseconds; unsigned char lights, fast_ms; };
+struct phase { unsigned short milliseconds; unsigned char lights, fast_ticks; };
 static const struct phase phases[] = {
     {1000, A_RED | B_RED,    1},
     {6000, A_GREEN | B_RED,  3},
@@ -17,12 +17,21 @@ static const struct phase phases[] = {
     {2000, A_RED | B_YELLOW, 2}
 };
 
+static void start_timer(unsigned fast)
+{
+    write_io(TIMER + 4, 8); /* STOP */
+    write_io(TIMER + 8, fast ? 1023 : 49999);
+    write_io(TIMER + 12, 0);
+    write_io(TIMER, 0);
+    write_io(TIMER + 4, 6); /* START + CONT; poll the timeout flag. */
+}
+
 int main(void)
 {
-    unsigned phase = 0, elapsed = 0, mirroring = 0;
-    write_io(TIMER + 4, 6); /* START + CONT; use the timeout flag by polling. */
+    unsigned phase = 0, elapsed = 0, mirroring = 1, previous_fast = 0;
     for (;;) {
         unsigned sw = read_io(SWITCHES);
+        unsigned fast = sw & FAST;
         if (sw & MIRROR) {
             write_io(LEDS, sw);
             phase = elapsed = 0;
@@ -30,13 +39,14 @@ int main(void)
             continue;
         }
         write_io(LEDS, phases[phase].lights);
-        if (mirroring) {
-            write_io(TIMER, 0);
+        if (mirroring || fast != previous_fast) {
+            start_timer(fast);
+            elapsed = 0;
             mirroring = 0;
+            previous_fast = fast;
         }
         if (read_io(TIMER) & 1u) {
-            unsigned duration = sw & FAST ? phases[phase].fast_ms :
-                                           phases[phase].milliseconds;
+            unsigned duration = fast ? phases[phase].fast_ticks : phases[phase].milliseconds;
             write_io(TIMER, 0);
             if (++elapsed >= duration) {
                 elapsed = 0;
